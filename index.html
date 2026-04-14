@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MD Community Medicine Prep</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <style>
+:root {
+  --primary-blue: #0A5A9C; /* Professional Medical Blue */
+  --light-blue: #EAF3FA;
+  --white: #FFFFFF;
+  --text-dark: #2C3E50;
+  --text-muted: #7F8C8D;
+  --border-color: #E0E6ED;
+  --bg-gray: #F4F7F6;
+  --sidebar-width: 250px;
+  --header-height: 60px;
+  --primary-hover: #084980;
+  --success-green: #27AE60;
+  --accent-blue: #3498DB;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--white);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--text-dark);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.nav-item svg {
+  margin-right: 12px;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+
+.nav-item:hover {
+  background-color: var(--light-blue);
+  color: var(--primary-blue);
+}
+
+.nav-item:hover svg {
+  color: var(--primary-blue);
+}
+
+.nav-item.active {
+  background-color: var(--light-blue);
+  color: var(--primary-blue);
+  border-right: 4px solid var(--primary-blue);
+}
+
+.nav-item.active svg {
+  color: var(--primary-blue);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.top-bar {
+  height: var(--header-height);
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  justify-content: space-between;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-blue);
+}
+
+.header-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+.content-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: var(--bg-gray);
+}
+
+/* Card Styles */
+.card {
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-top: 4px solid var(--accent-blue);
+}
+
+.card h2 {
+  color: var(--primary-blue);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Icons for Mobile */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+  
+  .overlay.show {
+    display: block;
+  }
+}
+
+/* Page specific layouts */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.stat-box {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+.stat-icon {
+  background: var(--light-blue);
+  color: var(--primary-blue);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.stat-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.stat-content h3 {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.stat-content .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Side Panel Drawer */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 450px;
+  height: 100vh;
+  background: var(--white);
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  z-index: 2000;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-panel.open {
+  transform: translateX(0);
+}
+
+.side-panel-header {
+  padding: 20px;
+  background: var(--primary-blue);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.side-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--primary-blue);
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  background: var(--light-blue);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dropzone:hover, .dropzone.active {
+  background: #e0f0fd;
+}
+
+/* Quill Overrides */
+.ql-container {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1rem !important;
+}
+
+</style>
+
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel for JSX compilation in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Quill.js for Rich Text -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    
+    <!-- idb-keyval for File System API Handle persistence -->
+    <script src="https://cdn.jsdelivr.net/npm/idb-keyval@6/dist/umd.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- App Logic -->
+    <script type="text/babel">
+const { useState, useEffect } = React;
+
+// --- Icons (Inline SVG for portability) ---
+const Icons = {
+  Menu: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  ),
+  Dashboard: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+  ),
+  Book: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+  ),
+  Stethoscope: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path><circle cx="20" cy="10" r="2"></circle></svg>
+  ),
+  Calendar: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+  ),
+  Activity: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+  ),
+  User: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+  ),
+  FileText: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+  ),
+  Folder: () => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+  )
+};
+
+// --- Storage Service (LocalStorage Mock DB) ---
+const db = {
+  get: (key, defaultValue) => {
+    try {
+      const stored = localStorage.getItem(`md_prep_${key}`);
+      return stored ? JSON.parse(stored) : defaultValue;
+    } catch (e) {
+      console.error('Local storage error', e);
+      return defaultValue;
+    }
+  },
+  set: (key, value) => {
+    try {
+      localStorage.setItem(`md_prep_${key}`, JSON.stringify(value));
+    } catch (e) {
+      console.error('Local storage full or disabled', e);
+    }
+  },
+  init: () => {
+    if (!localStorage.getItem('md_prep_initialized')) {
+      const initialProgress = { examsCompleted: 0, overallScore: 0, hoursStudied: 0 };
+      const initialNotes = [{ id: 1, title: 'Epidemiology Basics', content: 'Incidence vs Prevalence...' }];
+      db.set('progress', initialProgress);
+      db.set('notes', initialNotes);
+      db.set('initialized', true);
+    }
+  }
+};
+
+db.init();
+
+const isFSAvailable = typeof window.showDirectoryPicker === 'function';
+
+// --- File System Storage Service ---
+const fsStorage = {
+  isAvailable: isFSAvailable,
+  getDirectoryHandle: async () => {
+    if (!isFSAvailable) return null;
+    try {
+      if (window.idbKeyval) {
+        return await window.idbKeyval.get('study_folder_handle');
+      }
+    } catch (e) { console.warn('IDB get failed', e); }
+    return null;
+  },
+  
+  setDirectoryHandle: async (handle) => {
+    try {
+      if (window.idbKeyval) {
+        await window.idbKeyval.set('study_folder_handle', handle);
+      }
+    } catch (e) { console.warn('IDB set failed', e); }
+  },
+  
+  verifyPermission: async (fileHandle, readWrite) => {
+    if (!fileHandle) return false;
+    const options = {};
+    if (readWrite) {
+      options.mode = 'readwrite';
+    }
+    if ((await fileHandle.queryPermission(options)) === 'granted') {
+      return true;
+    }
+    if ((await fileHandle.requestPermission(options)) === 'granted') {
+      return true;
+    }
+    return false;
+  },
+
+  getTopicFolder: async (rootHandle, paperTitle, topicName) => {
+    const safePaper = paperTitle.replace(/[^a-z0-9]/gi, '_');
+    const safeTopic = topicName.replace(/[^a-z0-9]/gi, '_');
+    const paperDir = await rootHandle.getDirectoryHandle(safePaper, { create: true });
+    const topicDir = await paperDir.getDirectoryHandle(safeTopic, { create: true });
+    return topicDir;
+  },
+  
+  saveText: async (rootHandle, paperTitle, topicName, fileName, content) => {
+      try {
+        const topicDir = await fsStorage.getTopicFolder(rootHandle, paperTitle, topicName);
+        const fileHandle = await topicDir.getFileHandle(fileName, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(content);
+        await writable.close();
+        return true;
+      } catch(e) {
+          console.error("FS Save Text Error", e);
+          return false;
+      }
+  },
+  
+  loadText: async (rootHandle, paperTitle, topicName, fileName) => {
+      try {
+        const topicDir = await fsStorage.getTopicFolder(rootHandle, paperTitle, topicName);
+        const fileHandle = await topicDir.getFileHandle(fileName, { create: false });
+        const file = await fileHandle.getFile();
+        return await file.text();
+      } catch(e) {
+          return "";
+      }
+  },
+  
+  saveFileBlob: async (rootHandle, paperTitle, topicName, fileBlob) => {
+      try {
+        const topicDir = await fsStorage.getTopicFolder(rootHandle, paperTitle, topicName);
+        const fileHandle = await topicDir.getFileHandle(fileBlob.name, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(fileBlob);
+        await writable.close();
+        return true;
+      } catch (e) {
+          console.error("FS Blob Write Error", e);
+          return false;
+      }
+  },
+  
+  saveRootText: async (rootHandle, fileName, content) => {
+      try {
+        const fileHandle = await rootHandle.getFileHandle(fileName, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(content);
+        await writable.close();
+        return true;
+      } catch(e) {
+          console.error("FS Save Root Text Error", e);
+          return false;
+      }
+  },
+  
+  loadRootText: async (rootHandle, fileName) => {
+      try {
+        const fileHandle = await rootHandle.getFileHandle(fileName, { create: false });
+        const file = await fileHandle.getFile();
+        return await file.text();
+      } catch(e) {
+          return "";
+      }
+  }
+};
+
+// --- Pages ---
+
+const SidePanel = ({ topic, paperInfo, onClose, rootHandle }) => {
+    const editorRef = React.useRef(null);
+    const quillRef = React.useRef(null);
+    const [saving, setSaving] = useState(false);
+    const [isHovering, setIsHovering] = useState(false);
+    
+    // Load content when topic changes
+    useEffect(() => {
+        if (!topic || !rootHandle) return;
+        
+        fsStorage.verifyPermission(rootHandle, true).then(hasPerm => {
+            if (!hasPerm) return;
+            
+            // Init Quill
+            if (!quillRef.current && editorRef.current) {
+                quillRef.current = new window.Quill(editorRef.current, {
+                    theme: 'snow',
+                    placeholder: 'Type your notes or mnemonics here...'
+                });
+            }
+            
+            // Load data
+            fsStorage.loadText(rootHandle, paperInfo, topic.name, 'Notes.html').then(content => {
+                 if (quillRef.current) {
+                     quillRef.current.root.innerHTML = content || '';
+                 }
+            });
+        });
+        
+    }, [topic, rootHandle, paperInfo]);
+    
+    const handleSaveText = async () => {
+        if (!topic || !rootHandle || !quillRef.current) return;
+        setSaving(true);
+        const html = quillRef.current.root.innerHTML;
+        await fsStorage.saveText(rootHandle, paperInfo, topic.name, 'Notes.html', html);
+        setTimeout(() => setSaving(false), 800);
+    };
+
+    const onDrop = async (e) => {
+        e.preventDefault();
+        setIsHovering(false);
+        if (!topic || !rootHandle) return;
+        
+        const files = Array.from(e.dataTransfer.files);
+        if (files.length === 0) return;
+        
+        setSaving(true);
+        for (const file of files) {
+            await fsStorage.saveFileBlob(rootHandle, paperInfo, topic.name, file);
+        }
+        setSaving(false);
+        alert(`${files.length} file(s) saved to ${paperInfo}/${topic.name}`);
+    };
+
+    return (
+        <>
+            {topic && <div className="overlay show" style={{zIndex: 1500, background: 'rgba(0,0,0,0.3)'}} onClick={onClose}></div>}
+            <div className={`side-panel ${topic ? 'open' : ''}`}>
+               <div className="side-panel-header">
+                   <div>
+                       <h3 style={{margin:0, fontSize: '1.2rem'}}>{topic?.name || 'Topic Notes'}</h3>
+                       <div style={{fontSize: '0.8rem', opacity: 0.8}}>{paperInfo}</div>
+                   </div>
+                   <button onClick={onClose} style={{background: 'none', border:'none', color:'white', fontSize:'1.8rem', cursor:'pointer', padding: '0 10px'}}>&times;</button>
+               </div>
+               
+               <div className="side-panel-content">
+                   {!rootHandle ? (
+                       <div style={{padding: '20px', textAlign:'center', color:'var(--text-muted)'}}>
+                          Please click the <Icons.Folder /> "Link Folder" icon in the top header to enable filesystem saves.
+                       </div>
+                   ) : (
+                       <>
+                           <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                               <h4 style={{color: 'var(--text-dark)'}}>Topic Notes</h4>
+                               <button onClick={handleSaveText} className="btn" style={{padding: '5px 15px', fontSize: '0.9rem'}}>{saving ? 'Saving...' : 'Save Notes'}</button>
+                           </div>
+                           
+                           {/* Quill Container */}
+                           <div style={{flex: 1, minHeight: '350px', display: 'flex', flexDirection: 'column'}}>
+                               <div ref={editorRef} style={{flex: 1, backgroundColor: 'white', borderBottomLeftRadius: '4px', borderBottomRightRadius: '4px'}}></div>
+                           </div>
+                           
+                           {/* Dropzone */}
+                           <div>
+                               <h4 style={{color: 'var(--text-dark)', marginBottom: '10px'}}>Resources & Papers</h4>
+                               <div 
+                                   className={`dropzone ${isHovering ? 'active' : ''}`}
+                                   onDragOver={(e) => { e.preventDefault(); setIsHovering(true); }}
+                                   onDragLeave={(e) => { e.preventDefault(); setIsHovering(false); }}
+                                   onDrop={onDrop}
+                               >
+                                   <Icons.FileText />
+                                   <div style={{marginTop: '10px', color: 'var(--primary-blue)', fontWeight: 'bold'}}>Drag & Drop PDFs / Images here</div>
+                                   <div style={{fontSize: '0.8rem', color: 'var(--text-muted)'}}>Files save directly to native folder.</div>
+                               </div>
+                           </div>
+                       </>
+                   )}
+               </div>
+            </div>
+        </>
+    );
+};
+
+const StudyHeatmap = () => {
+    const logs = db.get('study_logs', []);
+    const dailyMinutes = {};
+    logs.forEach(log => {
+        if (!dailyMinutes[log.date]) dailyMinutes[log.date] = 0;
+        dailyMinutes[log.date] += log.minutes;
+    });
+
+    const today = new Date();
+    const days = [];
+    for (let i = 89; i >= 0; i--) { // 90 days grid
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        days.push(d.toISOString().split('T')[0]);
+    }
+
+    const getColor = (mins) => {
+        if (!mins || mins === 0) return '#ebedf0';
+        if (mins < 30) return '#c6e48b';
+        if (mins < 60) return '#7bc96f';
+        if (mins < 120) return '#239a3b';
+        return '#196127';
+    };
+
+    return (
+        <div style={{marginTop: '30px', padding: '20px', background: 'var(--white)', borderRadius: '8px', border: '1px solid var(--border-color)'}}>
+            <h3 style={{marginBottom: '10px', color: 'var(--text-dark)'}}>Study Heatmap</h3>
+            <p style={{fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '15px'}}>Daily study activity across the last 90 days</p>
+            
+            <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', maxWidth: '100%', padding: '10px 0' }}>
+               {days.map(date => {
+                   const mins = dailyMinutes[date] || 0;
+                   return (
+                       <div 
+                           key={date} 
+                           title={`${date}: ${mins} minutes`}
+                           style={{
+                               width: '14px', 
+                               height: '14px', 
+                               backgroundColor: getColor(mins),
+                               borderRadius: '3px',
+                               transition: 'transform 0.2s',
+                               cursor: 'pointer'
+                           }}
+                           onMouseOver={e => e.target.style.transform = 'scale(1.2)'}
+                           onMouseOut={e => e.target.style.transform = 'scale(1)'}
+                       ></div>
+                   );
+               })}
+            </div>
+            <div style={{display: 'flex', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-muted)', gap: '5px', marginTop: '10px', justifyContent: 'flex-end'}}>
+                Less 
+                <div style={{width:'10px', height:'10px', background:'#ebedf0', borderRadius:'2px'}}></div>
+                <div style={{width:'10px', height:'10px', background:'#c6e48b', borderRadius:'2px'}}></div>
+                <div style={{width:'10px', height:'10px', background:'#7bc96f', borderRadius:'2px'}}></div>
+                <div style={{width:'10px', height:'10px', background:'#239a3b', borderRadius:'2px'}}></div>
+                <div style={{width:'10px', height:'10px', background:'#196127', borderRadius:'2px'}}></div>
+                More
+            </div>
+        </div>
+    );
+};
+
+const Dashboard = () => {
+  const progress = db.get('progress', { examsCompleted: 0, overallScore: 0, hoursStudied: 0 });
+  const [targetDate, setTargetDate] = useState(() => db.get('final_exam_date', ''));
+
+  const calculateDaysLeft = () => {
+      if (!targetDate) return null;
+      const tDate = new Date(targetDate);
+      const today = new Date();
+      tDate.setHours(0,0,0,0);
+      today.setHours(0,0,0,0);
+      const diffTime = tDate - today;
+      return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  };
+  
+  const handleDateSet = (e) => {
+      const d = e.target.value;
+      setTargetDate(d);
+      db.set('final_exam_date', d);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      
+      {/* Target Exam Countdown Banner */}
+      <div className="card" style={{background: 'var(--primary-blue)', margin: 0, color: 'white', padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '15px'}}>
+          <div>
+             <h2 style={{color: 'white', margin: 0, border: 'none', padding: 0}}>WBUHS Final Exam Target</h2>
+             <p style={{margin: 0, opacity: 0.9, fontSize: '0.9rem'}}>MD Community Medicine</p>
+          </div>
+          <div style={{display: 'flex', alignItems: 'center', gap: '15px'}}>
+             {calculateDaysLeft() !== null ? (
+                 <div style={{textAlign: 'right'}}>
+                     <div style={{fontSize: '2.5rem', fontWeight: 'bold', lineHeight: '1', color: calculateDaysLeft() < 30 ? '#ffbaba' : 'white'}}>
+                         {calculateDaysLeft()} <span style={{fontSize: '1.2rem', fontWeight: 'normal'}}>Days Left</span>
+                     </div>
+                     <input type="date" value={targetDate} onChange={handleDateSet} style={{background: 'transparent', color: 'white', border: '1px solid rgba(255,255,255,0.3)', borderRadius: '4px', padding: '2px', fontSize: '0.8rem', marginTop: '5px', outline: 'none'}}/>
+                 </div>
+             ) : (
+                 <div style={{background: 'rgba(255,255,255,0.1)', padding: '10px', borderRadius: '8px'}}>
+                    <label style={{fontSize: '0.9rem', marginRight: '10px', fontWeight: 'bold'}}>Set Target Date:</label>
+                    <input type="date" value={targetDate} onChange={handleDateSet} style={{padding: '8px', borderRadius: '4px', border: 'none', background: 'white', color: 'var(--text-dark)'}} />
+                 </div>
+             )}
+          </div>
+      </div>
+
+    <div className="card">
+      <h2>Welcome Back, Doctor</h2>
+      <p style={{ color: 'var(--text-muted)', marginBottom: '20px' }}>Here's your Community Medicine prep summary.</p>
+      
+      <div className="dashboard-grid">
+        <div className="stat-box">
+          <div className="stat-icon"><Icons.Activity /></div>
+          <div className="stat-content">
+            <h3>Exams Completed</h3>
+            <div className="value">{progress.examsCompleted}</div>
+          </div>
+        </div>
+        <div className="stat-box">
+          <div className="stat-icon"><Icons.Book /></div>
+          <div className="stat-content">
+            <h3>Avg Score</h3>
+            <div className="value">{progress.overallScore}%</div>
+          </div>
+        </div>
+        <div className="stat-box">
+          <div className="stat-icon"><Icons.Calendar /></div>
+          <div className="stat-content">
+            <h3>Hours Studied</h3>
+            <div className="value">{progress.hoursStudied}h</div>
+          </div>
+        </div>
+      </div>
+
+      <StudyHeatmap />
+      
+      <div style={{ marginTop: '30px' }}>
+        <button className="btn" style={{ marginRight: '10px' }}>Resume Last Topic</button>
+        <button className="btn" style={{ background: 'var(--white)', color: 'var(--primary-blue)', border: '1px solid var(--primary-blue)' }}>Quick Quiz</button>
+      </div>
+    </div>
+    </div>
+  );
+};
+
+const syllabusData = [
+  { paper: 'Paper I', title: 'Concepts, Epidemiology & Bio-statistics', topics: [ { id: 'p1_1', name: 'Public Health Concepts' }, { id: 'p1_2', name: 'Communicable/NCDs' }, { id: 'p1_3', name: 'Emerging Diseases' }, { id: 'p1_4', name: 'Applied Epidemiology' }, { id: 'p1_5', name: 'Health Research' }, { id: 'p1_6', name: 'Bio-statistics', action: 'practical' } ] },
+  { paper: 'Paper II', title: 'Nutrition, Environment & Health Admin', topics: [ { id: 'p2_1', name: 'Nutrition' }, { id: 'p2_2', name: 'Environmental Health' }, { id: 'p2_3', name: 'PHC system' }, { id: 'p2_4', name: 'Panchayat Raj' }, { id: 'p2_5', name: 'National Health Programs' }, { id: 'p2_6', name: 'RCH' }, { id: 'p2_7', name: 'Demography' }, { id: 'p2_8', name: 'Health Administration' }, { id: 'p2_9', name: 'Leadership' } ] },
+  { paper: 'Paper III', title: 'Social Sciences, Research & Intl Health', topics: [ { id: 'p3_1', name: 'Social & Behavioral Sciences (Applied)' }, { id: 'p3_2', name: 'Scientific Communication/Medical Writing' }, { id: 'p3_3', name: 'Research Methodology' }, { id: 'p3_4', name: 'Public Health Legislations' }, { id: 'p3_5', name: 'International Health' }, { id: 'p3_6', name: 'Global Disease Surveillance' } ] },
+  { paper: 'Paper IV', title: 'Planning, IT, AYUSH & Recent Advances', topics: [ { id: 'p4_1', name: 'Health Policy/Planning' }, { id: 'p4_2', name: 'Med-Ed Tech' }, { id: 'p4_3', name: 'IT' }, { id: 'p4_4', name: 'AYUSH Integration' }, { id: 'p4_5', name: 'Occupational Health' }, { id: 'p4_6', name: 'Recent Advances' }, { id: 'p4_7', name: 'Health Economics' }, { id: 'p4_wb', name: 'State Spotlight (WBUHS Focus)' } ] }
+];
+
+const TheoryVault = ({ setCurrentPage, onOpenNotes }) => {
+  const [activeTab, setActiveTab] = useState('Paper I');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [topicStatus, setTopicStatus] = useState(() => db.get('topicStatus', {}));
+  const logs = db.get('study_logs', []);
+
+  const getLatestConfidence = (topicId) => {
+    const topicLogs = logs.filter(l => l.topicId === topicId).sort((a,b) => b.id - a.id);
+    if (topicLogs.length > 0) return topicLogs[0].confidence;
+    return null;
+  };
+
+  const handleStatusChange = (topicId, status) => {
+    const newStatus = { ...topicStatus, [topicId]: status };
+    setTopicStatus(newStatus);
+    db.set('topicStatus', newStatus);
+  };
+
+  const statusOptions = ['Not Started', 'In Progress', 'Notes Completed', 'Revised'];
+
+  const getStatusColor = (status) => {
+    switch(status) {
+      case 'Revised': return 'var(--success-green)';
+      case 'Notes Completed': return 'var(--accent-blue)';
+      case 'In Progress': return '#F39C12';
+      default: return 'var(--text-muted)';
+    }
+  };
+
+  const filteredData = syllabusData.map(paper => {
+    return {
+      ...paper,
+      topics: paper.topics.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    };
+  }).filter(paper => paper.topics.length > 0 || paper.paper.toLowerCase().includes(searchQuery.toLowerCase()) || paper.title.toLowerCase().includes(searchQuery.toLowerCase()));
+
+  const tabs = ['Paper I', 'Paper II', 'Paper III', 'Paper IV'];
+  const displayData = searchQuery ? filteredData : syllabusData.filter(p => p.paper === activeTab);
+
+  return (
+    <div className="card">
+      <h2>Theory Vault: Syllabus Tree</h2>
+      
+      {/* Search Bar */}
+      <div style={{ marginBottom: '20px' }}>
+        <input 
+          type="text" 
+          placeholder="Search topics across all papers..." 
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          style={{ width: '100%', padding: '12px', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '1rem' }}
+        />
+      </div>
+
+      {/* Tabs (Hidden if searching) */}
+      {!searchQuery && (
+        <div style={{ display: 'flex', borderBottom: '2px solid var(--border-color)', marginBottom: '20px', overflowX: 'auto' }}>
+          {tabs.map(tab => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              style={{
+                flex: '0 0 auto',
+                padding: '10px 20px',
+                background: 'none',
+                border: 'none',
+                borderBottom: activeTab === tab ? '3px solid var(--primary-blue)' : '3px solid transparent',
+                color: activeTab === tab ? 'var(--primary-blue)' : 'var(--text-muted)',
+                fontWeight: '600',
+                cursor: 'pointer',
+                marginBottom: '-2px',
+                transition: 'all 0.2s'
+              }}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Content */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        {displayData.length === 0 ? (
+          <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: '20px' }}>No topics found.</p>
+        ) : (
+          displayData.map(paper => (
+            <div key={paper.paper} style={{ border: '1px solid var(--border-color)', borderRadius: '8px', overflow: 'hidden' }}>
+              <div style={{ background: 'var(--light-blue)', padding: '15px 20px', borderBottom: '1px solid var(--border-color)' }}>
+                <h3 style={{ margin: 0, color: 'var(--primary-blue)', fontSize: '1.1rem' }}>{paper.paper}: {paper.title}</h3>
+              </div>
+              <ul style={{ listStyleType: 'none', padding: 0, margin: 0 }}>
+                {paper.topics.map(topic => {
+                  const conf = getLatestConfidence(topic.id);
+                  const isRed = conf !== null && conf < 3;
+                  return (
+                  <li key={topic.id} style={{ 
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '15px 20px', 
+                      borderBottom: '1px solid var(--bg-gray)', flexWrap: 'wrap', gap: '10px',
+                      borderLeft: isRed ? '6px solid #e74c3c' : '6px solid transparent',
+                      background: isRed ? '#fdf2f1' : 'transparent'
+                  }}>
+                    <div style={{ fontWeight: '500', flex: '1 1 250px', display: 'flex', alignItems: 'center', gap: '15px', color: isRed ? '#c0392b' : 'inherit' }}>
+                      {topic.name}
+                      {topic.action === 'practical' && (
+                        <button 
+                          onClick={() => setCurrentPage('practical')}
+                          style={{ padding: '4px 10px', fontSize: '0.8rem', background: 'var(--white)', color: 'var(--primary-blue)', border: '1px solid var(--primary-blue)', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+                        >
+                          Launch Calculator &rarr;
+                        </button>
+                      )}
+                    </div>
+                    
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                      <button 
+                         onClick={() => onOpenNotes(topic, paper.paper)}
+                         title="Notes & Resources"
+                         style={{ background: 'var(--light-blue)', border: 'none', padding: '8px', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-blue)', transition: 'background 0.2s' }}
+                         onMouseOver={e => e.currentTarget.style.background = '#d0e3f5'}
+                         onMouseOut={e => e.currentTarget.style.background = 'var(--light-blue)'}
+                      >
+                         <Icons.FileText />
+                      </button>
+                      <select 
+                        value={topicStatus[topic.id] || 'Not Started'} 
+                        onChange={(e) => handleStatusChange(topic.id, e.target.value)}
+                        style={{ 
+                          padding: '6px 12px', 
+                          borderRadius: '20px', 
+                          border: `2px solid ${getStatusColor(topicStatus[topic.id] || 'Not Started')}`,
+                          background: 'white',
+                          color: getStatusColor(topicStatus[topic.id] || 'Not Started'),
+                          fontWeight: '600',
+                          outline: 'none',
+                          cursor: 'pointer',
+                          minWidth: '150px'
+                        }}
+                      >
+                        {statusOptions.map(opt => <option key={opt} value={opt} style={{ color: 'black' }}>{opt}</option>)}
+                      </select>
+                    </div>
+                  </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+};
+
+const CaseRegistry = () => {
+  const [cases, setCases] = useState(() => db.get('practical_cases', []));
+  const [formData, setFormData] = useState({ type: '', date: '', feedback: '' });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.type) return;
+    const newCase = { ...formData, id: Date.now() };
+    const updated = [newCase, ...cases];
+    setCases(updated);
+    db.set('practical_cases', updated);
+    setFormData({ type: '', date: '', feedback: '' });
+  };
+
+  return (
+    <div>
+      <h3 style={{color: 'var(--primary-blue)', marginBottom: '10px'}}>Case Registry</h3>
+      <form onSubmit={handleSubmit} style={{display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap'}}>
+        <input 
+            type="text" 
+            placeholder="Case Type (e.g. Hypertension)" 
+            value={formData.type} 
+            onChange={e=>setFormData({...formData, type: e.target.value})} 
+            style={{flex: 1, minWidth: '200px', padding: '8px', border: '1px solid var(--border-color)', borderRadius: '4px'}} 
+        />
+        <input 
+            type="date" 
+            value={formData.date} 
+            onChange={e=>setFormData({...formData, date: e.target.value})} 
+            style={{padding: '8px', border: '1px solid var(--border-color)', borderRadius: '4px'}} 
+        />
+        <input 
+            type="text" 
+            placeholder="Mentor Feedback" 
+            value={formData.feedback} 
+            onChange={e=>setFormData({...formData, feedback: e.target.value})} 
+            style={{flex: 2, minWidth: '200px', padding: '8px', border: '1px solid var(--border-color)', borderRadius: '4px'}} 
+        />
+        <button type="submit" className="btn">Log Case</button>
+      </form>
+      <div style={{maxHeight: '200px', overflowY: 'auto'}}>
+        {cases.length === 0 ? <p style={{color: 'var(--text-muted)'}}>No cases logged.</p> : cases.map(c => (
+          <div key={c.id} style={{padding: '10px', background: 'var(--bg-gray)', marginBottom: '8px', borderRadius: '4px'}}>
+             <strong>{c.type}</strong> {c.date && <span style={{color: '#7f8c8d'}}>- {c.date}</span>}
+             {c.feedback && <div style={{fontSize: '0.9rem', marginTop: '4px'}}>* {c.feedback}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const StatsCalculator = () => {
+    const [tp, setTp] = useState(0);
+    const [tn, setTn] = useState(0);
+    const [fp, setFp] = useState(0);
+    const [fn, setFn] = useState(0);
+
+    const calc = (num, den) => den === 0 ? 0 : ((num / den) * 100).toFixed(1);
+
+    return (
+        <div>
+           <h3 style={{color: 'var(--primary-blue)', marginBottom: '10px'}}>Stats Calculator</h3>
+           <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '20px', maxWidth: '600px'}}>
+               <div style={{background: 'var(--bg-gray)', padding: '15px', borderRadius: '8px'}}>
+                  <label style={{fontWeight:'bold', display:'block', marginBottom:'5px'}}>True Positive (TP)</label>
+                  <input type="number" min="0" value={tp} onChange={e=>setTp(Number(e.target.value))} style={{width: '100%', padding: '8px', border: '1px solid var(--border-color)', borderRadius:'4px'}} />
+               </div>
+               <div style={{background: 'var(--bg-gray)', padding: '15px', borderRadius: '8px'}}>
+                  <label style={{fontWeight:'bold', display:'block', marginBottom:'5px'}}>False Positive (FP)</label>
+                  <input type="number" min="0" value={fp} onChange={e=>setFp(Number(e.target.value))} style={{width: '100%', padding: '8px', border: '1px solid var(--border-color)', borderRadius:'4px'}} />
+               </div>
+               <div style={{background: 'var(--bg-gray)', padding: '15px', borderRadius: '8px'}}>
+                  <label style={{fontWeight:'bold', display:'block', marginBottom:'5px'}}>False Negative (FN)</label>
+                  <input type="number" min="0" value={fn} onChange={e=>setFn(Number(e.target.value))} style={{width: '100%', padding: '8px', border: '1px solid var(--border-color)', borderRadius:'4px'}} />
+               </div>
+               <div style={{background: 'var(--bg-gray)', padding: '15px', borderRadius: '8px'}}>
+                  <label style={{fontWeight:'bold', display:'block', marginBottom:'5px'}}>True Negative (TN)</label>
+                  <input type="number" min="0" value={tn} onChange={e=>setTn(Number(e.target.value))} style={{width: '100%', padding: '8px', border: '1px solid var(--border-color)', borderRadius:'4px'}} />
+               </div>
+           </div>
+           
+           <div style={{display: 'flex', gap: '15px', background: 'var(--light-blue)', padding: '20px', borderRadius: '8px', maxWidth: '600px', justifyContent:'space-between', flexWrap: 'wrap'}}>
+               <div style={{textAlign:'center'}}>
+                   <div style={{fontSize:'0.9rem', color:'var(--text-muted)'}}>Sensitivity</div>
+                   <div style={{fontSize:'1.3rem', fontWeight:'bold', color:'var(--primary-blue)'}}>{calc(tp, tp + fn)}%</div>
+               </div>
+               <div style={{textAlign:'center'}}>
+                   <div style={{fontSize:'0.9rem', color:'var(--text-muted)'}}>Specificity</div>
+                   <div style={{fontSize:'1.3rem', fontWeight:'bold', color:'var(--primary-blue)'}}>{calc(tn, tn + fp)}%</div>
+               </div>
+               <div style={{textAlign:'center'}}>
+                   <div style={{fontSize:'0.9rem', color:'var(--text-muted)'}}>PPV</div>
+                   <div style={{fontSize:'1.3rem', fontWeight:'bold', color:'var(--primary-blue)'}}>{calc(tp, tp + fp)}%</div>
+               </div>
+           </div>
+        </div>
+    );
+};
+
+const OSPETimer = () => {
+    const defaultTime = 5 * 60; // 5 mins
+    const [timeLeft, setTimeLeft] = useState(defaultTime);
+    const [isActive, setIsActive] = useState(false);
+
+    useEffect(() => {
+        let interval = null;
+        if (isActive && timeLeft > 0) interval = setInterval(() => setTimeLeft(t => t - 1), 1000);
+        else if (timeLeft === 0) setIsActive(false);
+        return () => clearInterval(interval);
+    }, [isActive, timeLeft]);
+
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+
+    return (
+        <div style={{textAlign: 'center', padding: '40px 20px', background: 'var(--light-blue)', borderRadius: '8px', maxWidth: '400px', margin: '0 auto'}}>
+            <h3 style={{color: 'var(--primary-blue)', marginBottom: '20px'}}>OSPE Timer</h3>
+            <div style={{fontSize: '4rem', fontWeight: 'bold', fontFamily: 'monospace', marginBottom: '30px', color: timeLeft <= 60 ? '#e74c3c' : 'var(--text-dark)'}}>
+                {mins.toString().padStart(2, '0')}:{secs.toString().padStart(2, '0')}
+            </div>
+            <div style={{display: 'flex', justifyContent: 'center', gap: '15px'}}>
+                <button className="btn" onClick={() => setIsActive(!isActive)} style={{fontSize: '1.2rem', padding: '12px 30px'}}>{isActive ? 'Pause' : 'Start'}</button>
+                <button className="btn" style={{background: '#7f8c8d'}} onClick={() => { setIsActive(false); setTimeLeft(defaultTime); }}>Reset</button>
+            </div>
+        </div>
+    );
+};
+
+const SpotterGallery = () => {
+    const [spotters, setSpotters] = useState(() => db.get('spotters', []));
+    
+    const handleAdd = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            try {
+                const newSpotters = [{ id: Date.now(), img: reader.result, label: 'Unlabeled Spotter' }, ...spotters];
+                db.set('spotters', newSpotters);
+                setSpotters(newSpotters);
+            } catch (err) {
+                alert("Storage limit reached! Please clear some spotters to save new ones.");
+            }
+        };
+        reader.readAsDataURL(file); // Caution: High-res images may hit memory limit quickly without downscaling.
+    };
+
+    const updateLabel = (id, label) => {
+        const updated = spotters.map(s => s.id === id ? {...s, label} : s);
+        setSpotters(updated);
+        db.set('spotters', updated);
+    };
+
+    const remove = (id) => {
+        const updated = spotters.filter(s => s.id !== id);
+        setSpotters(updated);
+        db.set('spotters', updated);
+    }
+
+    return (
+        <div>
+            <h3 style={{color: 'var(--primary-blue)', marginBottom: '10px'}}>Spotter Gallery</h3>
+            <div style={{marginBottom: '20px'}}>
+               <label className="btn" style={{cursor: 'pointer'}}>
+                  + Upload Spotter Image
+                  <input type="file" accept="image/*" style={{display: 'none'}} onChange={handleAdd} />
+               </label>
+               <span style={{marginLeft: '15px', color:'var(--text-muted)', fontSize: '0.9rem'}}>Saves directly to local storage.</span>
+            </div>
+            
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '20px'}}>
+               {spotters.map(s => (
+                   <div key={s.id} style={{border: '1px solid var(--border-color)', padding: '12px', borderRadius: '8px', background:'white'}}>
+                      <img src={s.img} alt="spotter" style={{width: '100%', height: '160px', objectFit: 'cover', borderRadius: '4px', marginBottom: '10px', border: '1px solid var(--bg-gray)'}} />
+                      <input 
+                         type="text" 
+                         value={s.label} 
+                         onChange={e=>updateLabel(s.id, e.target.value)} 
+                         style={{width: '100%', padding: '8px', marginBottom: '10px', border: '1px solid var(--border-color)', borderRadius: '4px'}} 
+                      />
+                      <button onClick={()=>remove(s.id)} style={{width: '100%', padding: '8px', background: '#e74c3c', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight:'bold'}}>Delete</button>
+                   </div>
+               ))}
+               {spotters.length === 0 && <p style={{color: 'var(--text-muted)'}}>No spotters uploaded yet.</p>}
+            </div>
+        </div>
+    );
+};
+
+const PracticalSuite = () => {
+  const [activeTab, setActiveTab] = useState('stats');
+  
+  return (
+      <div className="card">
+        <h2>Practical Suite</h2>
+        <p>Prepare for WBUHS examinations focusing on actual cases, spotters, and calculations.</p>
+        
+        <div style={{ display: 'flex', borderBottom: '2px solid var(--border-color)', marginBottom: '25px', marginTop: '20px', overflowX: 'auto' }}>
+            {[{id: 'stats', label: 'Stats Calculator'}, {id: 'registry', label: 'Case Registry'}, {id: 'ospe', label: 'OSPE Timer'}, {id: 'spotters', label: 'Spotter Gallery'}].map(tab => (
+                 <button
+                 key={tab.id}
+                 onClick={() => setActiveTab(tab.id)}
+                 style={{
+                   flex: '0 0 auto',
+                   padding: '10px 20px',
+                   background: 'none',
+                   border: 'none',
+                   borderBottom: activeTab === tab.id ? '3px solid var(--primary-blue)' : '3px solid transparent',
+                   color: activeTab === tab.id ? 'var(--primary-blue)' : 'var(--text-muted)',
+                   fontWeight: '600',
+                   cursor: 'pointer',
+                   marginBottom: '-2px',
+                   transition: 'all 0.2s'
+                 }}
+               >
+                 {tab.label}
+               </button>
+            ))}
+        </div>
+        
+        {activeTab === 'registry' && <CaseRegistry />}
+        {activeTab === 'stats' && <StatsCalculator />}
+        {activeTab === 'ospe' && <OSPETimer />}
+        {activeTab === 'spotters' && <SpotterGallery />}
+      </div>
+  );
+};
+
+const MockCalendar = ({ rootHandle }) => {
+    const [schedule, setSchedule] = useState(() => db.get('calendar_schedule', {}));
+    const [view, setView] = useState('Month'); 
+    const [selectedTopic, setSelectedTopic] = useState('');
+    const [activeDate, setActiveDate] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const allTopics = syllabusData.flatMap(p => p.topics.map(t => ({...t, paperId: p.paper})));
+
+    useEffect(() => {
+        if (!fsStorage.isAvailable) return;
+        if (!rootHandle) return;
+        setLoading(true);
+        fsStorage.verifyPermission(rootHandle, true).then(hasPerm => {
+            if (!hasPerm) { setLoading(false); return; }
+            fsStorage.loadRootText(rootHandle, 'WBUHS_Schedule.json').then(data => {
+                if (data) {
+                    try {
+                        setSchedule(JSON.parse(data));
+                    } catch(e) { console.error("Parse err", e); }
+                }
+                setLoading(false);
+            });
+        });
+    }, [rootHandle]);
+
+    const saveSchedule = async (newSchedule) => {
+        setSchedule(newSchedule);
+        if (fsStorage.isAvailable && rootHandle) {
+            await fsStorage.saveRootText(rootHandle, 'WBUHS_Schedule.json', JSON.stringify(newSchedule));
+        } else {
+            db.set('calendar_schedule', newSchedule);
+        }
+    };
+
+    const startDate = new Date(2026, 3, 15);
+    const endDate = new Date(2026, 6, 31);
+
+    const handleAssign = () => {
+        if(!activeDate || !selectedTopic) return;
+        const topicObj = allTopics.find(t => t.id === selectedTopic);
+        if (!topicObj) return;
+
+        const dayBlocks = schedule[activeDate] || [];
+        const newBlock = { id: Date.now().toString(), topicId: topicObj.id, name: topicObj.name, paperId: topicObj.paperId };
+        
+        const updated = {...schedule, [activeDate]: [...dayBlocks, newBlock]};
+        saveSchedule(updated);
+        setActiveDate('');
+    };
+
+    const handleDelete = (dateStr, blockId) => {
+        const dayBlocks = schedule[dateStr] || [];
+        const updatedBlocks = dayBlocks.filter(b => b.id !== blockId);
+        const updated = {...schedule};
+        if (updatedBlocks.length > 0) {
+            updated[dateStr] = updatedBlocks;
+        } else {
+            delete updated[dateStr];
+        }
+        saveSchedule(updated);
+    };
+
+    const handleDragStart = (e, dateStr, block) => {
+        e.dataTransfer.setData('blockId', block.id);
+        e.dataTransfer.setData('sourceDate', dateStr);
+    };
+
+    const handleDrop = (e, targetDateStr) => {
+        e.preventDefault();
+        const blockId = e.dataTransfer.getData('blockId');
+        const sourceDate = e.dataTransfer.getData('sourceDate');
+        
+        if (!sourceDate || sourceDate === targetDateStr) return; 
+
+        const sourceBlocks = schedule[sourceDate] || [];
+        const blockToMove = sourceBlocks.find(b => b.id === blockId);
+        if (!blockToMove) return;
+
+        const updatedSourceBlocks = sourceBlocks.filter(b => b.id !== blockId);
+        const targetBlocks = schedule[targetDateStr] || [];
+        const updatedTargetBlocks = [...targetBlocks, blockToMove];
+
+        const updated = {...schedule};
+        if (updatedSourceBlocks.length > 0) {
+            updated[sourceDate] = updatedSourceBlocks;
+        } else {
+            delete updated[sourceDate];
+        }
+        updated[targetDateStr] = updatedTargetBlocks;
+        
+        saveSchedule(updated);
+    };
+
+    const gridDays = [];
+    let current = new Date(startDate);
+    while (current <= endDate) {
+        gridDays.push(new Date(current));
+        current.setDate(current.getDate() + 1);
+    }
+
+    const getPaperColor = (paper) => {
+        if(paper === 'Paper I') return '#3498db';
+        if(paper === 'Paper II') return '#e67e22';
+        if(paper === 'Paper III') return '#9b59b6';
+        if(paper === 'Paper IV') return '#e74c3c';
+        return 'var(--primary-blue)';
+    };
+
+    return (
+      <div className="card">
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px'}}>
+            <h2 style={{margin: 0, padding: 0, border: 'none'}}>Interactive Study Calendar</h2>
+            <div style={{display:'flex', gap:'5px', background:'var(--bg-gray)', padding:'4px', borderRadius:'6px'}}>
+                <button onClick={()=>setView('Month')} style={{padding:'6px 12px', border:'none', borderRadius:'4px', cursor:'pointer', background: view==='Month'?'white':'transparent', fontWeight:view==='Month'?'bold':'normal', boxShadow: view==='Month'?'0 1px 3px rgba(0,0,0,0.1)':'none', transition:'all 0.2s'}}>Month View</button>
+                <button onClick={()=>setView('Week')} style={{padding:'6px 12px', border:'none', borderRadius:'4px', cursor:'pointer', background: view==='Week'?'white':'transparent', fontWeight:view==='Week'?'bold':'normal', boxShadow: view==='Week'?'0 1px 3px rgba(0,0,0,0.1)':'none', transition:'all 0.2s'}}>Detail View</button>
+            </div>
+        </div>
+        <p style={{marginTop: '15px'}}>Schedule your WBUHS roadmap natively. Range: April 15 - July 31, 2026. Drag and drop blocks to arrange.</p>
+        
+        <div style={{background: 'var(--bg-gray)', padding: '15px', borderRadius: '8px', marginBottom: '20px', display: 'flex', gap: '15px', alignItems: 'flex-end', flexWrap: 'wrap'}}>
+            <div style={{flex: 1, minWidth: '150px'}}>
+               <label style={{display: 'block', fontWeight: 'bold', marginBottom: '5px'}}>Select Date</label>
+               <input type="date" min="2026-04-15" max="2026-07-31" value={activeDate} onChange={e=>setActiveDate(e.target.value)} style={{width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid var(--border-color)'}} />
+            </div>
+            <div style={{flex: 2, minWidth: '200px'}}>
+               <label style={{display: 'block', fontWeight: 'bold', marginBottom: '5px'}}>Assign Theory Topic</label>
+               <select value={selectedTopic} onChange={e=>setSelectedTopic(e.target.value)} style={{width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid var(--border-color)'}}>
+                   <option value="">-- Choose Topic --</option>
+                   {allTopics.map(t => <option key={t.id} value={t.id}>{t.paperId}: {t.name}</option>)}
+               </select>
+            </div>
+            <button className="btn" onClick={handleAssign}>Add Native Block</button>
+        </div>
+
+        {fsStorage.isAvailable && !rootHandle && (
+            <div style={{padding: '15px', background: '#ffeaa7', color: '#d35400', borderRadius: '8px', marginBottom: '20px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px'}}>
+                <Icons.Folder /> Please click "Link Folder" in the top bar right to connect your calendar natively.
+            </div>
+        )}
+        
+        {!fsStorage.isAvailable && (
+            <div style={{padding: '10px', background: 'var(--light-blue)', color: 'var(--primary-blue)', borderRadius: '8px', marginBottom: '20px', fontSize:'0.9rem', display:'flex', gap:'10px', alignItems:'center'}}>
+                <Icons.Activity /> Running in Mobile Mode. Calendar is saved to offline browser cache.
+            </div>
+        )}
+
+        <div style={{
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(7, 1fr)', 
+            gap: view === 'Month' ? '10px' : '15px'
+        }}>
+            {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d} style={{textAlign: 'center', fontWeight: 'bold', color: 'var(--text-muted)', fontSize: '0.9rem'}}>{d}</div>)}
+            
+            {Array.from({length: gridDays[0].getDay()}).map((_, i) => <div key={`pad-${i}`}></div>)}
+            
+            {gridDays.map(date => {
+                const dateStr = date.toISOString().split('T')[0];
+                const blocks = schedule[dateStr] || [];
+                
+                return (
+                    <div 
+                       key={dateStr} 
+                       onClick={() => setActiveDate(dateStr)}
+                       onDragOver={(e) => e.preventDefault()}
+                       onDrop={(e) => handleDrop(e, dateStr)}
+                       style={{
+                           border: dateStr === activeDate ? '2px solid var(--primary-blue)' : '1px solid var(--border-color)', 
+                           borderRadius: '6px', 
+                           minHeight: view === 'Month' ? '90px' : '220px', 
+                           padding: '5px',
+                           cursor: 'pointer',
+                           background: 'var(--white)',
+                           transition: 'all 0.2s',
+                           display: 'flex',
+                           flexDirection: 'column',
+                           gap: '5px'
+                       }}
+                       onMouseOver={e => e.currentTarget.style.boxShadow = '0 3px 10px rgba(0,0,0,0.08)'}
+                       onMouseOut={e => e.currentTarget.style.boxShadow = 'none'}
+                    >
+                        <div style={{fontSize: '0.85rem', color: dateStr === activeDate ? 'var(--primary-blue)' : 'var(--text-muted)', fontWeight: 'bold', borderBottom: '1px solid var(--bg-gray)', paddingBottom: '3px'}}>
+                           {date.getDate()} {date.toLocaleString('default', {month: 'short'})}
+                        </div>
+                        
+                        <div style={{flex: 1, display: 'flex', flexDirection: 'column', gap: '5px', overflowY: 'auto', padding: '2px'}}>
+                            {blocks.map(block => (
+                                <div 
+                                    key={block.id}
+                                    draggable
+                                    onDragStart={(e) => handleDragStart(e, dateStr, block)}
+                                    title="Drag to move"
+                                    style={{
+                                        padding: '4px 6px', 
+                                        background: getPaperColor(block.paperId), 
+                                        color: 'white', 
+                                        fontSize: '0.75rem', 
+                                        borderRadius: '4px', 
+                                        position: 'relative', 
+                                        boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
+                                        cursor: 'grab',
+                                        opacity: 0.95
+                                    }}
+                                >
+                                    <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-start'}}>
+                                        <span style={{fontWeight: '600', lineHeight:'1.2'}}>{block.name}</span>
+                                        <span onClick={(e) => { e.stopPropagation(); handleDelete(dateStr, block.id); }} style={{cursor: 'pointer', fontWeight: 'bold', marginLeft:'5px'}}>&times;</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )
+            })}
+        </div>
+      </div>
+    );
+};
+
+const ProgressLog = () => {
+    const [logs, setLogs] = useState(() => db.get('study_logs', []));
+    const [formData, setFormData] = useState({ topicId: '', minutes: '', confidence: 5 });
+    
+    const allTopics = syllabusData.flatMap(p => p.topics.map(t => ({...t, paperId: p.paper})));
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!formData.topicId || !formData.minutes) return;
+        
+        const newLog = {
+            id: Date.now(),
+            date: new Date().toISOString().split('T')[0], // YYYY-MM-DD
+            topicId: formData.topicId,
+            minutes: parseInt(formData.minutes, 10),
+            confidence: parseInt(formData.confidence, 10)
+        };
+        
+        const updated = [newLog, ...logs];
+        setLogs(updated);
+        db.set('study_logs', updated);
+        
+        // Accumulator to keep hoursStudied sync'd across the app
+        let progress = db.get('progress', { examsCompleted: 0, overallScore: 0, hoursStudied: 0 });
+        const totalMinutes = updated.reduce((sum, log) => sum + log.minutes, 0);
+        progress.hoursStudied = Math.round(totalMinutes / 60);
+        db.set('progress', progress);
+        
+        setFormData({ topicId: '', minutes: '', confidence: 5 });
+    };
+
+    return (
+      <div className="card">
+        <h2>Daily Progress Log</h2>
+        <p>Log your study sessions and rate your confidence to highlight topics needing revision.</p>
+        
+        <form onSubmit={handleSubmit} style={{ background: 'var(--bg-gray)', padding: '20px', borderRadius: '8px', border: '1px solid var(--border-color)', marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '15px', maxWidth: '600px' }}>
+            <div>
+                <label style={{display: 'block', fontWeight: '600', marginBottom: '5px'}}>Topic Studied:</label>
+                <select 
+                    value={formData.topicId} 
+                    onChange={e => setFormData({...formData, topicId: e.target.value})}
+                    style={{width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid var(--border-color)'}}
+                >
+                    <option value="">-- Select a Topic --</option>
+                    {allTopics.map(t => (
+                        <option key={t.id} value={t.id}>{t.paperId}: {t.name}</option>
+                    ))}
+                </select>
+            </div>
+            
+            <div style={{display: 'flex', gap: '20px', flexWrap: 'wrap'}}>
+                <div style={{flex: 1, minWidth: '150px'}}>
+                    <label style={{display: 'block', fontWeight: '600', marginBottom: '5px'}}>Time Spent (Mins):</label>
+                    <input 
+                        type="number" 
+                        min="1"
+                        value={formData.minutes} 
+                        onChange={e => setFormData({...formData, minutes: e.target.value})}
+                        style={{width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid var(--border-color)'}}
+                        placeholder="e.g. 45"
+                    />
+                </div>
+                <div style={{flex: 1, minWidth: '150px'}}>
+                    <label style={{display: 'block', fontWeight: '600', marginBottom: '5px'}}>Confidence:</label>
+                    <input 
+                        type="range" 
+                        min="1" max="5" step="1"
+                        value={formData.confidence} 
+                        onChange={e => setFormData({...formData, confidence: e.target.value})}
+                        style={{width: '100%', cursor: 'pointer', marginTop: '10px'}}
+                    />
+                    <div style={{textAlign: 'center', fontWeight: 'bold', color: 'var(--primary-blue)', marginTop: '5px'}}>{formData.confidence} / 5 Stars</div>
+                </div>
+            </div>
+            
+            <button type="submit" className="btn" style={{marginTop: '10px', width: '100%'}}>Save Log</button>
+        </form>
+
+        <h3 style={{marginTop: '30px', marginBottom: '15px', color: 'var(--primary-blue)'}}>Recent Logs</h3>
+        <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
+            {logs.length === 0 ? <p style={{color: 'var(--text-muted)'}}>No study logs yet.</p> : logs.map(log => {
+                const topic = allTopics.find(t => t.id === log.topicId);
+                return (
+                    <div key={log.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--white)', border: '1px solid var(--border-color)', padding: '15px', borderRadius: '4px', marginBottom: '10px' }}>
+                        <div>
+                            <strong style={{display: 'block', fontSize:'1.1rem'}}>{topic ? topic.name : 'Unknown Topic'}</strong>
+                            <span style={{fontSize: '0.9rem', color: 'var(--text-muted)'}}>{log.date} &bull; {log.minutes} mins</span>
+                        </div>
+                        <div style={{fontWeight: 'bold', fontSize:'1.2rem', color: log.confidence < 3 ? '#e74c3c' : 'var(--success-green)'}}>
+                            {log.confidence} ★
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+      </div>
+    );
+};
+
+// --- App Component ---
+
+const App = () => {
+  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [rootHandle, setRootHandle] = useState(null);
+  const [activeNoteTarget, setActiveNoteTarget] = useState(null);
+
+  useEffect(() => {
+     fsStorage.getDirectoryHandle().then(h => {
+         if (h) setRootHandle(h);
+     });
+  }, []);
+
+  const handleLinkFolder = async () => {
+      try {
+          const handle = await window.showDirectoryPicker();
+          if (handle) {
+              await fsStorage.setDirectoryHandle(handle);
+              setRootHandle(handle);
+          }
+      } catch (e) {
+          console.warn("Folder picker cancelled or failed.");
+      }
+  };
+
+  const openNotesPanel = (topic, paperInfo) => {
+      setActiveNoteTarget({ topic, paperInfo });
+  };
+
+  const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
+  const closeSidebar = () => setSidebarOpen(false);
+
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: Icons.Dashboard },
+    { id: 'theory', label: 'Theory Vault', icon: Icons.Book },
+    { id: 'practical', label: 'Practical Suite', icon: Icons.Stethoscope },
+    { id: 'calendar', label: 'Mock Calendar', icon: Icons.Calendar },
+    { id: 'progress', label: 'Progress Log', icon: Icons.Activity },
+  ];
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'dashboard': return <Dashboard />;
+      case 'theory': return <TheoryVault setCurrentPage={setCurrentPage} onOpenNotes={openNotesPanel} />;
+      case 'practical': return <PracticalSuite />;
+      case 'calendar': return <MockCalendar rootHandle={rootHandle} />;
+      case 'progress': return <ProgressLog />;
+      default: return <Dashboard />;
+    }
+  };
+
+  const getPageTitle = () => {
+    return navItems.find(item => item.id === currentPage)?.label || 'App';
+  };
+
+  return (
+    <div className="app-container">
+      {/* Mobile Overlay */}
+      <div className={`overlay ${sidebarOpen ? 'show' : ''}`} onClick={closeSidebar}></div>
+
+      {/* Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="sidebar-header">
+          MD Comm. Med.
+        </div>
+        <nav className="sidebar-nav">
+          {navItems.map(item => (
+            <a
+              key={item.id}
+              className={`nav-item ${currentPage === item.id ? 'active' : ''}`}
+              onClick={() => {
+                setCurrentPage(item.id);
+                closeSidebar();
+              }}
+            >
+              <item.icon />
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Main Content */}
+      <main className="main-content">
+        <header className="top-bar">
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <button className="menu-toggle" onClick={toggleSidebar}>
+              <Icons.Menu />
+            </button>
+            <h1 className="header-title" style={{ marginLeft: '10px' }}>
+              {getPageTitle()}
+            </h1>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+             {!fsStorage.isAvailable ? (
+                 <div style={{ fontSize: '0.8rem', color: '#f39c12', fontWeight: 'bold', background:'#fff4e6', padding:'4px 8px', borderRadius:'4px' }}>Mobile Cache</div>
+             ) : rootHandle ? (
+                 <div style={{ fontSize: '0.85rem', color: 'var(--success-green)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }} title="Native Folder Linked">
+                     <Icons.Folder /> Linked: {rootHandle.name}
+                 </div>
+             ) : (
+                 <button onClick={handleLinkFolder} className="btn" style={{ padding: '6px 12px', fontSize: '0.85rem', background: 'var(--white)', color: 'var(--primary-blue)', border: '1px solid var(--primary-blue)' }}>
+                     Link Folder
+                 </button>
+             )}
+            <div style={{ color: 'var(--primary-blue)', marginLeft: '10px' }}>
+              <Icons.User />
+            </div>
+          </div>
+        </header>
+
+        <div className="content-area">
+          <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+            {renderPage()}
+          </div>
+        </div>
+        
+        <SidePanel 
+            topic={activeNoteTarget?.topic} 
+            paperInfo={activeNoteTarget?.paperInfo} 
+            onClose={() => setActiveNoteTarget(null)} 
+            rootHandle={rootHandle} 
+        />
+      </main>
+    </div>
+  );
+};
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+</script>
+</body>
+</html>
+
+
